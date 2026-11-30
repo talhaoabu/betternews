@@ -7,6 +7,7 @@ import type { ErrorResponse } from "@/shared/types";
 import type { Context } from "./context";
 import { lucia } from "./lucia";
 import { authRouter } from "./routes/auth";
+import { postRouter } from "./routes/post";
 
 //import { showRoutes } from "hono/dev";
 
@@ -40,14 +41,14 @@ app.use("*", async (c, next) => {
   return next();
 });
 
-// ৩. Routes — সব /api দিয়ে শুরু
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-const routes = app.basePath("/api").route("/auth", authRouter);
+const routes = app
+  .basePath("/api")
+  .route("/auth", authRouter)
+  .route("/posts", postRouter);
 
 app.onError((err, c) => {
-  //console.dir(err);
-  // console.dir(c)
-  // ── ১. Expected error: আমি নিজে HTTPException throw করেছি
+  
   if (err instanceof HTTPException) {
     const errResponse =
       err.res ??
