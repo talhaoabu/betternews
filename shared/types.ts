@@ -1,5 +1,5 @@
-import { z } from "zod";
 import { insertPostSchema } from "@/db/schemas/posts";
+import { z } from "zod";
 
 export type SuccessResponse<T = void> = {
   success: true;
@@ -20,7 +20,6 @@ export const loginSchema = z.object({
     .regex(/^[a-zA-Z0-9_]+$/),
   password: z.string().min(3).max(255),
 });
-
 
 // ── Create post form ──
 export const createPostSchema = insertPostSchema

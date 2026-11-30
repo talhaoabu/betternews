@@ -48,7 +48,6 @@ const routes = app
   .route("/posts", postRouter);
 
 app.onError((err, c) => {
-  
   if (err instanceof HTTPException) {
     const errResponse =
       err.res ??
