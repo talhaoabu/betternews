@@ -7,6 +7,7 @@ import type { ErrorResponse } from "@/shared/types";
 import type { Context } from "./context";
 import { sessionMiddleware } from "./middleware/session";
 import { authRouter } from "./routes/auth";
+import { commentsRouter } from "./routes/comments";
 import { postRouter } from "./routes/post";
 
 //import { showRoutes } from "hono/dev";
@@ -23,7 +24,8 @@ app.use("*", sessionMiddleware);
 const routes = app
   .basePath("/api")
   .route("/auth", authRouter)
-  .route("/posts", postRouter);
+  .route("/posts", postRouter)
+  .route("/comments", commentsRouter);
 
 app.onError((err, c) => {
   if (err instanceof HTTPException) {

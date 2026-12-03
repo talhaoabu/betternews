@@ -1,16 +1,16 @@
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
-import { z } from "zod";
 import { and, asc, countDistinct, desc, eq, isNull, sql } from "drizzle-orm";
 
 import { db } from "@/adapter";
 import type { Context } from "@/context";
 import { userTable } from "@/db/schemas/auth";
+import { commentsTable } from "@/db/schemas/comments";
 import { postsTable } from "@/db/schemas/posts";
 import { commentUpvotesTable, postUpvotesTable } from "@/db/schemas/upvotes";
 import { loggedIn } from "@/middleware/loggedIn";
 import { zValidator } from "@hono/zod-validator";
-import { commentsTable } from "@/db/schemas/comments";
+import { z } from "zod";
 
 import {
   createCommentSchema,
@@ -121,7 +121,6 @@ export const postRouter = new Hono<Context>()
     );
   })
 
-  
   // ── ③ UPVOTE A POST (toggle) ───────────
   .post(
     "/:id/upvote",
@@ -183,7 +182,6 @@ export const postRouter = new Hono<Context>()
     },
   )
 
-  
   // ── ④ COMMENT ON A POST ────────────────
   .post(
     "/:id/comment",
@@ -242,7 +240,6 @@ export const postRouter = new Hono<Context>()
     },
   )
 
-  
   // ── ⑤ GET COMMENTS OF A POST ───────────
   .get(
     "/:id/comments",
@@ -344,7 +341,6 @@ export const postRouter = new Hono<Context>()
     },
   )
 
-  
   // ── ⑥ GET A SINGLE POST ────────────────
   .get(
     "/:id",
@@ -395,4 +391,3 @@ export const postRouter = new Hono<Context>()
       );
     },
   );
-  
