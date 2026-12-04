@@ -32,5 +32,6 @@
       "@/shared/*": ["./shared/*"],
       "@/*": ["./server/*"]
     }
-  }
+  },
+  "exclude": ["node_modules", "frontend"]
 }

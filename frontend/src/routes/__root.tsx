@@ -4,6 +4,8 @@ import type { QueryClient } from "@tanstack/react-query";
 import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
+import { SiteHeader } from "@/components/site-header";
+
 import "../styles.css";
 
 interface RouterContext {
@@ -17,7 +19,15 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 function RootComponent() {
   return (
     <>
-      <Outlet />
+      <div className="flex min-h-screen flex-col bg-[#f5f5ed] text-foreground">
+        <SiteHeader />
+        <main className="container mx-auto grow p-4">
+          <Outlet />
+        </main>
+        <footer className="p-4 text-center">
+          <p className="text-sm text-muted-foreground">BetterNews &copy;</p>
+        </footer>
+      </div>
       <TanStackDevtools
         config={{
           position: "bottom-right",
